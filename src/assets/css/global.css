@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+.dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.welcome {
+    margin-bottom: 3rem;
+}
+
+.welcome h1 {
+    color: var(--primary-color);
+    font-size: 3rem;
+}
+
+.welcome p {
+    margin-top: 1rem;
+    max-width: 900px;
+
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.courses {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.course-card {
+    padding: 2rem;
+
+    border: 1px solid #ddd;
+    border-radius: .5rem;
+
+    background-color: var(--main-color);
+}
+
+.badge {
+    display: inline-block;
+
+    padding: .4rem .8rem;
+
+    font-size: .75rem;
+    font-weight: 600;
+
+    color: var(--primary-color);
+    background-color: #f1f1f1;
+}
+
+.course-card h2 {
+    margin-top: 1rem;
+    color: var(--primary-color);
+}
+
+.course-card p {
+    margin-top: 1rem;
+}
+
+.course-footer {
+    margin-top: 2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-container {
+    flex: 1;
+
+    height: 8px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background-color: #e5e5e5;
+}
+
+.progress-bar {
+    height: 100%;
+
+    background-color: var(--primary-color);
+}
+
+.course-footer button {
+    all: unset;
+
+    padding: .8rem 1.5rem;
+
+    cursor: pointer;
+
+    color: white;
+
+    border-radius: .3rem;
+
+    background-color: var(--primary-color);
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2rem;
+
+    margin-top: 3rem;
+}
+
+.stat-card {
+    padding: 2rem;
+
+    border: 1px solid #ddd;
+    border-radius: .5rem;
+}
+
+.stat-card h2 {
+    margin: 1rem 0;
+
+    color: var(--primary-color);
+}
+
+.stat-card p {
+    font-size: .9rem;
+}
+
+:root.dark {
+    --primary-color: #007e19;
+    --secondary-color: #006214;
+
+    --white: #dfdfdf;
+    --secondary-white: #b7b7b7;
+
+    --black: #121214;
+    --secondary-black: #1f1f22;
+
+    --main-color: var(--black);
+    --secondary-main-color: var(--secondary-black);
+
+    background-color: var(--black);
+    color: var(--white);
+}
+
+:root,
+:root.light {
+    --primary-color: #007e19;
+    --secondary-color: #006214;
+
+    --white: #dfdfdf;
+    --secondary-white: #c7c7c7;
+
+    --main-color: var(--white);
+    --secondary-main-color: var(--secondary-white);
+
+    --black: #121214;
+    --secondary-black: #1f1f22;
+
+    background-color: var(--white);
+    color: var(--black);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+    transition: background-color 0.1s ease-in-out;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.container > div {
+    width: 50%;
+}
+
+.bane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100vh;
+
+    color: var(--white);
+    background-color: var(--secondary-color);
+}
+
+.bane p {
+    width: 85%;
+
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.bane p span {
+    display: block;
+
+    margin-top: 1.3em;
+
+    text-transform: uppercase;
+    font-style: normal;
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100vh;
+}
+
+.form > div {
+    width: 50%;
+}
+
+.form h1 {
+    margin-bottom: 0.5rem;
+}
+
+.form h1 + p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+
+.form label {
+    display: block;
+
+    margin-top: 1.5rem;
+    margin-bottom: 0.2rem;
+
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.form label a {
+    float: right;
+}
+
+.form input {
+    all: unset;
+
+    width: 100%;
+    padding: 0.75rem;
+
+    border-radius: 0.3rem;
+
+    background-color: var(--secondary-main-color);
+}
+
+
+.form button {
+    all: unset;
+
+    display: block;
+
+    width: 106%;
+    margin: 1.5rem 0 2rem;
+
+    padding: 0.8rem;
+
+    box-sizing: border-box;
+
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+
+    color: var(--white);
+
+    border-radius: 0.3rem;
+
+    cursor: pointer;
+
+    background-color: var(--primary-color);
+}
+
+.form button:hover {
+    opacity: 0.9;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.input-field {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+.form p {
+    text-align: center;
+}
+
+.form a {
+    color: var(--primary-color);
+
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form a:hover {
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+
+    .bane {
+        display: none;
+    }
+
+    .container > div {
+        width: 100%;
+    }
+
+    .form > div {
+        width: 75%;
+    }
+}
+.navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+padding: 1rem 2rem;
+
+background-color: var(--secondary-color);
+color: white;
+
+position: relative;
+
+}
+
+.navbar-logo h2 {
+margin: 0;
+}
+
+.navbar-links {
+display: flex;
+gap: 2rem;
+
+list-style: none;
+
+}
+
+.navbar-links a {
+color: white;
+text-decoration: none;
+font-weight: 500;
+}
+
+.navbar-links a:hover {
+opacity: 0.8;
+}
+
+.navbar-links .active {
+font-weight: 700;
+border-bottom: 2px solid white;
+}
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: white;
+    cursor: pointer;
+
+    font-size: 1.8rem;
+}
+
+.menu-toggle i {
+    display: block;
+}
+/* =========================
+RESPONSIVO
+========================= */
+
+@media (max-width: 768px) {
+
+.navbar {
+    padding: 1rem;
+}
+
+.menu-toggle {
+    display: block;
+}
+
+.navbar-links {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    flex-direction: column;
+    gap: 0;
+
+    background-color: var(--secondary-color);
+
+    z-index: 100;
+}
+
+.navbar-links.active {
+    display: flex;
+}
+
+.navbar-links li {
+    width: 100%;
+
+    padding: 1rem;
+
+    text-align: center;
+
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.navbar-links a {
+    display: block;
+    width: 100%;
+}
+
+}
+
+/*organização de cartas*/
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+        .stats {
+        position: relative;
+        padding-top: 20px;
+    }
+
+    .stats::before {
+        content: "";
+
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 3px;
+
+        background: linear-gradient(
+            to right,
+            transparent,
+            #ebe8e8,#c8c8c8,#ebe8e8,
+            transparent
+        );
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+}
