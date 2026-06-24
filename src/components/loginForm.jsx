@@ -71,6 +71,7 @@ function LoginForm() {
             onChange={(e) => setSenha(e.target.value)}
             placeholder="Senha"
           />
+          <Link to ="/recuperarSenha"> esqueceu sua senha?</Link> 
           {erro && <p style={{color:"red"}}>{erro}</p>}
 
           <button type="submit">

@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "colr": "white",
+        "title": "Front-end",
+        "lesson": "Aula 2: Conceitos do desenvolvimento Front-end e Git + Github.",
+        "progress": 65
+    },
+    {
+        "id": 2,
+        "colr": "white",
+        "title": "UX Design",
+        "lesson": "Aula 3: Usabilidade.",
+        "progress": 25
+    }
+]

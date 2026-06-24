@@ -1,82 +1,85 @@
+import { useState, useEffect } from "react";
+
 import CourseCard from "../../components/CourseCard";
 import StatCart from "../../components/StatCart";
 import Navbar from "../../components/navBar";
+
+import coursesData from "../../data/disciplinas.json";
+import statsData from "../../data/estatistica.json";
+
 import "../../assets/css/global.css";
+
 export default function Dashboard() {
 
-const usuarioLogado = JSON.parse(
-    localStorage.getItem("usuarioLogado")
-);
+    const [courses, setCourses] = useState([]);
+    const [stats, setStats] = useState([]);
 
-if (!usuarioLogado) {
-    return (
-         <div className="form">
-            <h1>Faça login</h1>
-            <p>
-                Você precisa estar autenticado para acessar esta página.
-            </p>
-        </div>
+    useEffect(() => {
+        setCourses(coursesData);
+        setStats(statsData);
+    }, []);
+
+    const usuarioLogado = JSON.parse(
+        localStorage.getItem("usuarioLogado")
     );
-}
 
-return (
-    <>
-        <Navbar />
-
-        <main className="dashboard">
-
-            <section className="welcome">
-                <h1>
-                    Bom dia, {usuarioLogado.name}.
-                </h1>
+    if (!usuarioLogado) {
+        return (
+            <div className="form">
+                <h1>Faça login</h1>
 
                 <p>
-                    Bem-vindo de volta à sua sessão de estudo focado.
+                    Você precisa estar autenticado para acessar esta página.
                 </p>
-            </section>
+            </div>
+        );
+    }
 
-            <section className="courses">
-                <CourseCard
-                    colr="white"
-                    title="Front-end"
-                    lesson="Aula 2: Conceitos do desenvolvimento Front-end e Git + Github."
-                    progress={65}
-                />
+    return (
+        <>
+            <Navbar />
 
-                <CourseCard
-                    colr="white"
-                    title="UX Design"
-                    lesson="Aula 3: Usabilidade."
-                    progress={25}
-                />
-            </section>
+            <main className="dashboard">
 
-            <section className="stats">
-                <StatCart
-                    col="white"
-                    title="Tempo de Estudo"
-                    value="12h 45m"
-                    subtitle="Esta semana"
-                />
+                <section className="welcome">
+                    <h1>
+                        Bom dia, {usuarioLogado.name}.
+                    </h1>
 
-                <StatCart
-                    col="white"
-                    title="Tarefas Pendentes"
-                    value="2"
-                    subtitle="Próximo vencimento em 2 dias"
-                />
+                    <p>
+                        Bem-vindo de volta à sua sessão de estudo focado.
+                    </p>
+                </section>
 
-                <StatCart
-                    col="white"
-                    title="Discussões com IA"
-                    value="8"
-                    subtitle="Tópicos ativos"
-                />
-            </section>
+                <section className="courses">
 
-        </main>
-    </>
-);
+                    {courses.map((course) => (
+                        <CourseCard
+                            key={course.id}
+                            colr={course.colr}
+                            title={course.title}
+                            lesson={course.lesson}
+                            progress={course.progress}
+                        />
+                    ))}
 
+                </section>
 
+                <section className="stats">
+
+                    {stats.map((stat) => (
+                        <StatCart
+                            key={stat.id}
+                            col={stat.col}
+                            title={stat.title}
+                            value={stat.value}
+                            subtitle={stat.subtitle}
+                        />
+                    ))}
+
+                </section>
+
+            </main>
+        </>
+    );
 }

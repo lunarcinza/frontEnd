@@ -19,9 +19,17 @@ return (
 
             <ul className={`navbar-links ${menuOpen ? "active" : ""}`}>
                 <li>
-                    <NavLink to="/dash">Dashboard</NavLink>
+                    <NavLink to="/dash">Painel</NavLink>
                 </li>
-
+                <li>
+                    <NavLink to="/ia">Ia tutor</NavLink>
+                </li>
+                <li>
+                    <NavLink to="/materia">Materia</NavLink>
+                </li>
+                <li>
+                    <NavLink to="/pessoal">Perfil</NavLink>
+                </li>
             </ul>
 
         </nav>
