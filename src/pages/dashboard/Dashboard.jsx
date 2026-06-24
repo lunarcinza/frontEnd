@@ -25,12 +25,15 @@ export default function Dashboard() {
 
     if (!usuarioLogado) {
         return (
-            <div className="form">
+            <div className="empty-state">
+                <div className="empty-icon">🔒</div>
                 <h1>Faça login</h1>
 
                 <p>
                     Você precisa estar autenticado para acessar esta página.
                 </p>
+
+                <a href="/">Ir para o login</a>
             </div>
         );
     }

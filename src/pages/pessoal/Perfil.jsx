@@ -14,7 +14,19 @@ export default function Perfil() {
     }, []);
 
     if (!usuario) {
-        return <h2>Nenhum usuário encontrado</h2>;
+        return (
+            <>
+                <Navbar />
+                <div className="empty-state">
+                    <div className="empty-icon">👤</div>
+                    <h2>Nenhum usuário encontrado</h2>
+                    <p>
+                        Não localizamos seus dados. Faça login ou crie
+                        uma conta para acessar seu perfil.
+                    </p>
+                </div>
+            </>
+        );
     }
 
     const iniciais = usuario.name

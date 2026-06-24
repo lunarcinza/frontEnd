@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaGraduationCap } from "react-icons/fa";
 import "../assets/css/global.css";
 
 export default function Navbar() {
@@ -10,10 +10,11 @@ return (
          <nav className="navbar">
 
             <div className="navbar-logo">
-                vai trabalhar
+                <FaGraduationCap />
+                <span>EduFoco</span>
             </div>
 
-            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} className="menu-toggle">
+            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
              <FaBars />
             </button>
 
